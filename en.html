@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Neural Column Memory: Interactive Demo</title>
+<meta name="claude:search" content="An interactive 3D explainer in English about a sequence memory inspired by cortical columns. A visitor plays a short melody, the page stores it in one pass, recalls it, recognises distorted versions and tests imprecise weights. A dark, keynote-style page with a rotating brain built from thousands of metal columns that light up in gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<nav class="lang" aria-label="Language"><a href="index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a><span aria-current="page">English</span></nav>
+<main>
+<div id="stage"><canvas id="brain" aria-label="A 3D brain made of 7,930 thin columns. The columns that hold a memory glow gold"></canvas><p id="say" role="status">Loading the 3D brain…</p></div>
+<div id="steps">
+<section>
+<h1>Seen once, remembered</h1>
+<p>Play a melody. Our method hears it once and stores it in this brain. Then test it: scramble the melody and see whether it still knows the tune.</p>
+<div class="notes" id="draft" aria-label="Current melody"></div>
+<div id="keys" aria-label="Piano keys"></div>
+<div class="row"><button id="play">Listen</button><button id="undo">Undo last note</button><button id="clear">Clear all</button><button class="go" id="store">Remember this</button></div>
+<p class="small dim">On a computer keyboard, 1–7 play Do to Ti, 0 plays low Sol and 8 plays high Do. Use 4 to 48 notes.</p>
+</section>
+
+<section>
+<h2>Melodies it remembers</h2>
+<p class="dim">Storing a new melody leaves the old ones untouched. Ask for any of them and it sings the whole tune back.</p>
+<ul id="list"></ul>
+<div class="notes" id="out" aria-label="Recalled melody"></div>
+<p id="outmsg" class="small dim"></p>
+</section>
+
+<section>
+<h2>Scramble the melody. Does it still know it?</h2>
+<p class="dim">We randomly change, add and drop notes in the selected melody, then ask which one it is. The method compares the order of the notes, so they don’t have to line up position by position.</p>
+<label for="rate"><span>How scrambled <b id="ratev">40%</b></span><input type="range" id="rate" min="0" max="80" step="5" value="40"></label>
+<div class="row"><button class="go" id="ask">Scramble and ask</button><span class="small dim">Testing: <span id="askname"></span></span></div>
+<div class="notes" id="cue" aria-label="Scrambled melody"></div>
+<div id="bars"></div>
+<p class="say2" id="verdict"></p>
+</section>
+
+<section>
+<h2>What if the hardware is imprecise?</h2>
+<p class="dim">Real memory devices have errors. An earlier approach packs the whole song into one set of weights. Ours cuts it into groups of 4 notes and stacks them in layers.</p>
+<label for="err"><span>Largest error in each weight <b id="errv">±1.0%</b></span><input type="range" id="err" min="0" max="6" step="0.25" value="1"></label>
+<div class="two"><div><h3>One set of weights <span id="flats"></span></h3><div class="notes" id="flat"></div></div><div><h3>Groups stacked in layers (our method) <span id="hiers"></span></h3><div class="notes" id="hier"></div></div></div>
+<p class="small dim">It can be proven that when every error is below 3.125% (1/32), recall is exact for a melody of any length. Above that value there is no guarantee.</p>
+</section>
+
+<section>
+<h2>How a melody is written</h2>
+<p>In each group, the 1st note adds 1/2 to its weight, the 2nd adds 1/4, the 3rd adds 1/8 and the 4th adds 1/16. A larger dot means an earlier note. To read the group back, sing the note with the largest weight, double every weight, then subtract 1 from the note just sung. Repeat, and the order comes back.</p>
+<div id="units"></div>
+</section>
+</div>
+</main>
+
+<div class="nums"><h2>Results in our experiments</h2>
+<dl><div><dt>262,144</dt><dd>symbols stored in one pass and recalled without a single error</dd></div><div><dt>96.6%</dt><dd>of melodies still recognised at a 40% error rate</dd></div><div><dt>100%</dt><dd>retained after learning five batches of melodies in a row; neural networks trained in sequence kept 31–33%</dd></div></dl>
+<p class="small dim" style="max-width:none">These are computer simulation results from the paper, not figures computed live on this page. Melody retrieval used 372 chorale melodies. Continual learning used 80 melodies; the neural networks were LSTM, Transformer and Mamba, trained without replaying old data. Edit distance is just as accurate for melody retrieval (96.8%). The brain is a conceptual model: the glow shows which memory units are active and does not mark real brain regions.</p></div>
+<footer><strong>Hierarchical Place-Value Columns: One-Shot Sequence Memory with Provable Finite-Precision Recall</strong><span class="dim">Mu-Chun Su, Department of Computer Science and Information Engineering, National Central University<br>Yi-Zeng Hsieh, Department of Electrical Engineering, National Taiwan University of Science and Technology</span></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
