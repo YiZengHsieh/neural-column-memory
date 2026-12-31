@@ -32,3 +32,9 @@ No build step. Run `python3 -m http.server` in this folder and open `http://loca
 蘇木春，國立中央大學資訊工程學系；謝易錚，國立臺灣科技大學電機工程系
 
 Mu-Chun Su, National Central University; Yi-Zeng Hsieh, National Taiwan University of Science and Technology
+
+## 授權 / License
+
+MIT，見 [LICENSE](LICENSE)。
+
+論文程式碼 / Research code: https://github.com/YiZengHsieh/hpvc-sequence-memory
