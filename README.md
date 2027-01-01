@@ -33,6 +33,24 @@ No build step. Run `python3 -m http.server` in this folder and open `http://loca
 
 Mu-Chun Su, National Central University; Yi-Zeng Hsieh, National Taiwan University of Science and Technology
 
+## 引用 / Citation
+
+論文 / Paper: [arXiv:2612.50076](https://arxiv.org/abs/2612.50076)
+
+```bibtex
+@misc{su2026hpvc,
+  author        = {Su, Mu-Chun and Hsieh, Yi-Zeng},
+  title         = {Hierarchical Place-Value Columns: {One}-Shot Sequence Memory with Provable Finite-Precision Recall},
+  year          = {2026},
+  month         = dec,
+  howpublished  = {arXiv:2612.50076},
+  eprint        = {2612.50076},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.50076}
+}
+```
+
 ## 授權 / License
 
 MIT，見 [LICENSE](LICENSE)。
